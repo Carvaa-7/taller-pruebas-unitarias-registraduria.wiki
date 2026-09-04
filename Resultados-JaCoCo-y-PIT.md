@@ -13,8 +13,7 @@ Ejecutado con `mvn clean verify`.
 > `n/a` en branches de `domain.model` porque esas clases (`Person`,
 > `Gender`, `RegisterResult`) no tienen lógica condicional propia —
 > son modelos de datos simples.
-
-**[Insertar aquí la captura del reporte JaCoCo]**
+<img width="1455" height="372" alt="Captura de pantalla 2026-09-03 234923" src="https://github.com/user-attachments/assets/ae272c37-86a0-40a3-8b79-f6a8ed9cb440" />
 
 ### Evolución de la cobertura durante el desarrollo
 
@@ -38,7 +37,9 @@ sistema.
 
 ## Pruebas de mutación (PIT)
 
-Ejecutado con: mvn test-compile org.pitest:pitest-maven:mutationCoverage
+Ejecutado con:
+
+mvn test-compile org.pitest:pitest-maven:mutationCoverage
 
 
 | Métrica | Resultado |
@@ -49,7 +50,7 @@ Ejecutado con: mvn test-compile org.pitest:pitest-maven:mutationCoverage
 | Test strength | 100% |
 | Pruebas ejecutadas | 42 (1.75 pruebas por mutación) |
 
-**[Insertar aquí la captura del reporte PIT — resumen general]**
+<img width="1245" height="536" alt="image" src="https://github.com/user-attachments/assets/8acbbf47-1682-4326-8425-52f20f1f6fb0" />
 
 ### Mutante sobreviviente encontrado (antes de la corrección)
 
@@ -73,7 +74,7 @@ devolvían.
 sobre `getName()` y `getGender()`. Después de esto, PIT confirmó
 **100% de mutación** — los 24 mutantes generados fueron eliminados.
 
-**[Insertar aquí la captura del reporte PIT sobre Person.java, mostrando las líneas 19 y 31 antes en rosado (NO_COVERAGE) — la que ya tomamos]**
+<img width="1496" height="748" alt="image" src="https://github.com/user-attachments/assets/2bf29a40-868e-4ca3-a498-0593a71fa673" />
 
 ### Mutadores activos verificados
 
@@ -89,6 +90,32 @@ Esto confirma que los valores límite documentados en [[Clases de
 Equivalencia y Valores Límite]] (edad 17/18, 120/121, id 0/-5) no son
 solo pruebas que pasan — son pruebas que **fallarían** si alguien
 cambiara por error un `<` por un `<=`, o invirtiera una condición.
+
+---
+
+## Contraejemplo reducido (shrinking) — jqwik
+
+Para verificar que el shrinking de jqwik funciona como se espera, se
+desactivó temporalmente la regla R5 en `Registry` (se comentó el
+bloque `if (p.getAge() < LEGAL_AGE) return UNDERAGE;`) y se corrió
+`RegistryPropertiesTest`.
+
+La propiedad `todoMenorDeEdadEsRechazado` falló, como se esperaba:
+
+org.opentest4j.AssertionFailedError:
+expected: <UNDERAGE> but was: <VALID>
+
+Original Sample
+
+arg0: 55
+arg1: 1
+arg2: FEMALE
+
+Shrunk Sample (3 steps)
+
+arg0: 1
+arg1: 0
+arg2: MALE
 
 
 **Análisis:** jqwik generó primero un caso aleatorio "cómodo"
