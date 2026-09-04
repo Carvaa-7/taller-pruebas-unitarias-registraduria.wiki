@@ -17,13 +17,13 @@ JaCoCo para cobertura y PIT para pruebas de mutación.
 
 | Regla | Condición | Resultado |
 |-------|-----------|-----------|
-| R1 | Persona nula | `INVALID` |
-| R2 | id ≤ 0 | `INVALID` |
-| R3 | Persona no viva | `DEAD` |
-| R4 | edad < 0 o edad > 120 | `INVALID_AGE` |
+| R1 | Persona nula | INVALID |
+| R2 | id ≤ 0 | INVALID |
+| R3 | Persona no viva | DEAD |
+| R4 | edad < 0 o edad > 120 | INVALID_AGE |
 | R5 | edad < 18 | `UNDERAGE` |
-| R6 | id ya registrado antes | `DUPLICATED` |
-| R7 | Cumple todas las anteriores | `VALID` |
+| R6 | id ya registrado antes | DUPLICATED |
+| R7 | Cumple todas las anteriores | VALID |
 
 Las reglas se evalúan en este orden exacto: la primera que falla
 determina el resultado. Por eso una persona muerta de 15 años da `DEAD`
