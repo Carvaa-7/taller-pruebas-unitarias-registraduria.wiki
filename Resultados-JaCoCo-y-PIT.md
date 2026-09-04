@@ -102,20 +102,22 @@ bloque `if (p.getAge() < LEGAL_AGE) return UNDERAGE;`) y se corrió
 
 La propiedad `todoMenorDeEdadEsRechazado` falló, como se esperaba:
 
+```
 org.opentest4j.AssertionFailedError:
-expected: <UNDERAGE> but was: <VALID>
+expected: UNDERAGE but was: VALID
 
 Original Sample
-
+----------------
 arg0: 55
 arg1: 1
 arg2: FEMALE
 
 Shrunk Sample (3 steps)
-
+------------------------
 arg0: 1
 arg1: 0
 arg2: MALE
+```
 
 
 **Análisis:** jqwik generó primero un caso aleatorio "cómodo"
