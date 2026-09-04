@@ -21,7 +21,7 @@ JaCoCo para cobertura y PIT para pruebas de mutación.
 | R2 | id ≤ 0 | INVALID |
 | R3 | Persona no viva | DEAD |
 | R4 | edad < 0 o edad > 120 | INVALID_AGE |
-| R5 | edad < 18 | `UNDERAGE` |
+| R5 | edad < 18 | UNDERAGE |
 | R6 | id ya registrado antes | DUPLICATED |
 | R7 | Cumple todas las anteriores | VALID |
 
