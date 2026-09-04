@@ -89,3 +89,27 @@ Esto confirma que los valores límite documentados en [[Clases de
 Equivalencia y Valores Límite]] (edad 17/18, 120/121, id 0/-5) no son
 solo pruebas que pasan — son pruebas que **fallarían** si alguien
 cambiara por error un `<` por un `<=`, o invirtiera una condición.
+
+
+**Análisis:** jqwik generó primero un caso aleatorio "cómodo"
+(`id=55, edad=1, género=FEMALE`) que ya rompía la propiedad, pero en
+3 pasos de shrinking lo redujo al caso más simple posible:
+`id=1, edad=0, género=MALE`.
+
+La versión reducida es más útil que la original por dos razones:
+
+1. **Aísla la variable relevante.** El caso original sugiere que el
+   problema podría depender del nombre, el id=55 o el género FEMALE;
+   el caso reducido deja claro que ninguno de esos detalles importa —
+   solo la edad. `id=1` y `género=MALE` son los valores "más neutros"
+   posibles del dominio, así que la atención del lector va directo a
+   `edad=0`.
+2. **Usa el valor límite del dominio, no un valor arbitrario.**
+   `edad=0` es el extremo inferior de la partición "menor de edad"
+   (ver [[Clases de Equivalencia y Valores Límite]]), el punto más
+   probable para un error de frontera — mucho más informativo que
+   depurar por qué falló con `edad=1`.
+
+Después de este experimento se revirtió el cambio (se restauró la
+regla R5 en `Registry.java`) y se confirmó que las 21 pruebas volvían
+a pasar (`Tests run: 21, Failures: 0`).
