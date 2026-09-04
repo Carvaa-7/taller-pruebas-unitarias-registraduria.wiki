@@ -11,6 +11,7 @@ JaCoCo para cobertura y PIT para pruebas de mutación.
 - [[Clases de Equivalencia y Valores Límite]]
 - [[Escenarios BDD]]
 - [[Resultados JaCoCo y PIT]]
+- [[Patrón AAA]] — ejemplo comentado y pautas seguidas
 - [[Reflexión Final]]
 
 ## Reglas de negocio implementadas
